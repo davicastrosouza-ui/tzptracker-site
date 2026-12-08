@@ -1,0 +1,406 @@
+<!--
+  RASCUNHO — página de vendas do produto "50 prompts prontos do Muse para o dia a dia" (R$ 9,90).
+  Não publicar antes da aprovação do Davi.
+
+  CHECKOUT: o botão de compra aponta para o PLACEHOLDER "https://pay.kiwify.com.br/f2liQJ9".
+  O checkout próprio do Davi (Kiwify ou outro) ainda não existe — o link da Kiwify
+  anotado (pay.kiwify.com.br/rIcUlXu) é o produto "Claudezinho", da Regina Keiko,
+  e NÃO deve ser usado. Trocar o href dos dois botões de compra pelo link do
+  checkout do Davi quando ele criar o produto.
+
+  ENTREGA DO PDF: a entrega é feita pela plataforma de checkout — na Kiwify, o
+  arquivo é entregue ao comprador após a confirmação do pagamento (o PDF é
+  cadastrado como produto digital no checkout). O link do Drive do PDF NÃO pode
+  ser público nesta página: quem compra recebe o arquivo pelo checkout, não por
+  um link aberto. Não colocar nenhum link do Drive aqui.
+-->
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="50 prompts prontos do Muse para o dia a dia: estudo, trabalho, e-mail, resumo e planejamento. PDF por R$ 9,90." />
+    <link rel="icon" href="data:," />
+    <title>50 prompts prontos do Muse para o dia a dia</title>
+    <style>
+      :root{
+        --bg:#0a0a0a;
+        --bg-2:#111111;
+        --card:#1c1c1e;
+        --card-border:#2c2c2e;
+        --red:#E63946;
+        --red-hover:#ee5563;
+        --green:#3FA66A;
+        --gold:#FFD23F;
+        --text:#f5f5f5;
+        --muted:#b8b8bc;
+        --muted-2:#8e8e93;
+        --radius:20px;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--text);
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing:antialiased;
+        text-rendering:optimizeLegibility;
+        line-height:1.5;
+      }
+      a{color:inherit}
+      .page{
+        width:100%;
+        max-width:640px;
+        margin:0 auto;
+        padding:28px 20px 36px;
+      }
+      /* Top badge */
+      .badge-wrap{display:flex;justify-content:center;margin-bottom:22px}
+      .badge{
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        background:rgba(255,210,63,.12);
+        border:1px solid rgba(255,210,63,.45);
+        color:var(--gold);
+        font-size:13px;
+        font-weight:700;
+        letter-spacing:.02em;
+        padding:8px 14px;
+        border-radius:999px;
+        line-height:1;
+        min-height:36px;
+      }
+      .badge .bolt{font-size:14px;line-height:1}
+
+      h1{
+        margin:0;
+        text-align:center;
+        color:var(--red);
+        font-size:clamp(28px, 6vw, 40px);
+        line-height:1.08;
+        letter-spacing:-.02em;
+        font-weight:800;
+      }
+      .subtitle{
+        margin:18px auto 0;
+        max-width:540px;
+        text-align:center;
+        color:var(--muted);
+        font-size:17px;
+        line-height:1.55;
+        font-weight:400;
+      }
+      .subtitle strong{color:#e9e9eb;font-weight:600}
+
+      /* Section headings */
+      .section-title{
+        margin:34px 0 0;
+        font-size:21px;
+        line-height:1.25;
+        font-weight:800;
+        letter-spacing:-.01em;
+        color:#fff;
+      }
+      .section-title .bar{
+        display:block;
+        width:40px;height:4px;
+        background:var(--gold);
+        border-radius:2px;
+        margin-bottom:12px;
+      }
+
+      /* What you get */
+      .includes{
+        margin:22px auto 0;
+        max-width:520px;
+        display:grid;
+        gap:10px;
+      }
+      .includes li{
+        list-style:none;
+        display:flex;
+        gap:10px;
+        align-items:flex-start;
+        color:#d6d6d9;
+        font-size:15px;
+        line-height:1.45;
+      }
+      .includes ul{margin:0;padding:0;display:contents}
+      .check{
+        flex:0 0 22px;
+        width:22px;height:22px;
+        border-radius:50%;
+        background:rgba(63,166,106,.18);
+        border:1px solid rgba(63,166,106,.35);
+        display:grid;place-items:center;
+        margin-top:1px;
+        color:var(--green);
+        font-size:13px;font-weight:800;
+      }
+
+      /* Sections list */
+      .sections{
+        margin-top:18px;
+        display:grid;
+        gap:12px;
+      }
+      .section-card{
+        background:var(--card);
+        border:1px solid var(--card-border);
+        border-radius:16px;
+        padding:16px 18px;
+      }
+      .section-card h3{
+        margin:0;
+        font-size:16px;
+        line-height:1.3;
+        font-weight:700;
+        color:#fff;
+      }
+      .section-card h3 .num{
+        color:var(--gold);
+        margin-right:6px;
+      }
+      .section-card p{
+        margin:8px 0 0;
+        color:var(--muted);
+        font-size:14.5px;
+        line-height:1.55;
+      }
+
+      /* Who it is for */
+      .for-who{
+        margin:18px auto 0;
+        max-width:520px;
+        display:grid;
+        gap:10px;
+      }
+      .for-who li{
+        list-style:none;
+        display:flex;
+        gap:10px;
+        align-items:flex-start;
+        color:#d6d6d9;
+        font-size:15px;
+        line-height:1.45;
+      }
+      .for-who ul{margin:0;padding:0;display:contents}
+
+      /* Price card */
+      .price-card{
+        margin-top:30px;
+        background:var(--card);
+        border:1px solid rgba(255,210,63,.35);
+        border-radius:var(--radius);
+        padding:26px 20px 22px;
+        text-align:center;
+        box-shadow:0 18px 50px rgba(0,0,0,.45);
+      }
+      .price-card .old-price{
+        margin:0;
+        color:var(--muted-2);
+        font-size:15px;
+        text-decoration:line-through;
+      }
+      .price-card .price{
+        margin:6px 0 0;
+        font-size:52px;
+        line-height:1;
+        font-weight:800;
+        letter-spacing:-.03em;
+        color:var(--gold);
+      }
+      .price-card .price small{
+        font-size:20px;
+        font-weight:700;
+        letter-spacing:0;
+      }
+      .price-card .price-note{
+        margin:10px auto 0;
+        max-width:420px;
+        color:var(--muted);
+        font-size:14.5px;
+        line-height:1.5;
+      }
+      .btn{
+        margin-top:18px;
+        display:flex;align-items:center;justify-content:center;gap:10px;
+        width:100%;
+        min-height:56px;
+        padding:14px 18px;
+        background:var(--red);
+        color:#fff;
+        font-size:16px;font-weight:800;letter-spacing:-.01em;
+        text-decoration:none;
+        border-radius:14px;
+        border:1px solid rgba(255,255,255,.08);
+        box-shadow:0 10px 26px rgba(230,57,70,.30);
+        transition:background .15s ease, transform .15s ease;
+      }
+      .btn:hover{background:var(--red-hover)}
+      .btn:active{transform:translateY(1px)}
+      .btn:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+      .secure{
+        margin:16px 0 2px;
+        display:flex;align-items:center;justify-content:center;gap:8px;
+        color:var(--muted-2);
+        font-size:13.5px;
+        text-align:center;
+        line-height:1.4;
+      }
+      .secure svg{flex:0 0 auto;opacity:.9}
+
+      /* FAQ */
+      .faq{
+        margin-top:18px;
+        display:grid;
+        gap:12px;
+      }
+      .faq-item{
+        background:var(--card);
+        border:1px solid var(--card-border);
+        border-radius:16px;
+        padding:16px 18px;
+      }
+      .faq-item h3{
+        margin:0;
+        font-size:15.5px;
+        line-height:1.35;
+        font-weight:700;
+        color:#fff;
+      }
+      .faq-item p{
+        margin:8px 0 0;
+        color:var(--muted);
+        font-size:14.5px;
+        line-height:1.55;
+      }
+
+      footer{
+        margin-top:28px;
+        padding-top:20px;
+        border-top:1px solid rgba(63,166,106,.35);
+        text-align:center;
+      }
+      .handle{
+        font-weight:700;color:#e9e9eb;font-size:15px;letter-spacing:-.01em;
+      }
+      .footer-note{
+        margin-top:6px;color:var(--muted-2);font-size:13px;line-height:1.5;
+      }
+
+      @media (max-width:520px){
+        .page{padding:22px 16px 30px}
+        .price-card{padding:22px 16px 20px}
+        .section-card,.faq-item{padding:14px 16px}
+        h1{font-size:30px}
+        .subtitle{font-size:16px}
+        .price-card .price{font-size:46px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .btn{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="badge-wrap">
+        <span class="badge"><span class="bolt" aria-hidden="true">⚡</span> Produto digital · PDF</span>
+      </div>
+
+      <h1>50 prompts prontos do Muse para o dia a dia</h1>
+
+      <p class="subtitle">Pare de encarar a tela em branco. <strong>Copie o prompt, cole no Muse e ajuste os [colchetes]</strong> — são 50 pedidos prontos para estudo, trabalho, e-mail, resumo e planejamento, cada um com o que pedir e o que não pedir.</p>
+
+      <div class="includes" aria-label="O que está no material">
+        <ul>
+          <li><span class="check" aria-hidden="true">✓</span><span><strong style="color:#fff">50 prompts prontos</strong> — para copiar e colar no Muse</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span><strong style="color:#fff">5 seções de 10</strong> — estudo, trabalho, e-mail, resumo e planejamento</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span><strong style="color:#fff">Use assim / Não peça assim</strong> — o acerto e o erro comum de cada prompt</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span><strong style="color:#fff">15 páginas em PDF</strong> — para guardar e consultar sempre</span></li>
+        </ul>
+      </div>
+
+      <h2 class="section-title"><span class="bar" aria-hidden="true"></span>O que tem dentro</h2>
+
+      <div class="sections">
+        <article class="section-card">
+          <h3><span class="num">1.</span> Estudo — 10 prompts</h3>
+          <p>Explicar um tema difícil, resumir em 5 linhas, montar um quiz, criar um plano de 7 dias e corrigir o seu próprio resumo. Para estudar sem copiar a resposta pronta.</p>
+        </article>
+        <article class="section-card">
+          <h3><span class="num">2.</span> Trabalho — 10 prompts</h3>
+          <p>Transformar ata em lista de ações, montar relatório, comparar opções e organizar as tarefas da semana. Para resolver o trabalho do dia com menos ida e volta.</p>
+        </article>
+        <article class="section-card">
+          <h3><span class="num">3.</span> E-mail e mensagens — 10 prompts</h3>
+          <p>Escrever com tom formal, responder curto, dizer não com educação e pedir prazo sem enrolar. Para mandar a mensagem certa na primeira tentativa.</p>
+        </article>
+        <article class="section-card">
+          <h3><span class="num">4.</span> Resumo e organização — 10 prompts</h3>
+          <p>Resumir texto longo, virar lista em tabela, extrair decisões de uma reunião e guardar tudo para achar depois. Para não perder o que já foi feito.</p>
+        </article>
+        <article class="section-card">
+          <h3><span class="num">5.</span> Planejamento — 10 prompts</h3>
+          <p>Plano de 30 dias, orçamento do mês, rotina da manhã, agenda da semana e revisão do mês. Para começar o dia sabendo o que fazer primeiro.</p>
+        </article>
+      </div>
+
+      <h2 class="section-title"><span class="bar" aria-hidden="true"></span>Para quem é</h2>
+
+      <div class="for-who">
+        <ul>
+          <li><span class="check" aria-hidden="true">✓</span><span>Para quem usa o Muse todo dia e quer <strong style="color:#fff">pedir melhor, sem adivinhar o prompt</strong>.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span>Para quem estuda ou trabalha e precisa de <strong style="color:#fff">resposta pronta para usar, não de teoria</strong>.</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span>Para quem escreve e-mail, ata e resumo e quer <strong style="color:#fff">ganhar tempo sem perder o tom</strong>.</span></li>
+        </ul>
+      </div>
+
+      <section class="price-card" aria-labelledby="price-title">
+        <h2 id="price-title" style="position:absolute;left:-9999px">Preço e compra</h2>
+        <p class="old-price">De R$ 29,90 por</p>
+        <p class="price"><small>R$</small> 9,90</p>
+        <p class="price-note">Pagamento único. Acesso imediato ao PDF após a confirmação do pagamento. Sem mensalidade.</p>
+        <!-- TODO: trocar https://pay.kiwify.com.br/f2liQJ9 pelo link do checkout próprio do Davi (Kiwify ou outro) quando ele criar o produto. Não usar o link pay.kiwify.com.br/rIcUlXu — é o produto de outra pessoa. -->
+        <a class="btn" href="https://pay.kiwify.com.br/f2liQJ9">
+          <span aria-hidden="true">↓</span> Quero os 50 prompts por R$ 9,90
+        </a>
+        <p class="secure">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"/><rect x="5" y="10" width="14" height="10" rx="2" stroke="#8e8e93" stroke-width="1.8"/><circle cx="12" cy="15" r="1.4" fill="#8e8e93"/></svg>
+          Pagamento seguro pela plataforma de checkout.
+        </p>
+      </section>
+
+      <h2 class="section-title"><span class="bar" aria-hidden="true"></span>Perguntas frequentes</h2>
+
+      <div class="faq">
+        <article class="faq-item">
+          <h3>Como eu recebo o PDF?</h3>
+          <p>Depois da confirmação do pagamento, a plataforma de checkout entrega o arquivo para você baixar. Você recebe o link de acesso no e-mail informado na compra.</p>
+        </article>
+        <article class="faq-item">
+          <h3>E se não for para mim?</h3>
+          <p>O guia é para quem já usa o Muse e quer pedir melhor no dia a dia. Se você nunca usou o Muse, comece pelo material gratuito da aula animada com o Claude — ele está na página inicial do projeto.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Preciso pagar mais alguma coisa?</h3>
+          <p>Não. São R$ 9,90 uma única vez, sem mensalidade e sem custo escondido. Os prompts usam o Muse, que é gratuito para o uso do dia a dia.</p>
+        </article>
+      </div>
+
+      <!-- TODO: trocar https://pay.kiwify.com.br/f2liQJ9 pelo link do checkout próprio do Davi (ver o comentário no topo do arquivo). -->
+      <a class="btn" href="https://pay.kiwify.com.br/f2liQJ9">
+        <span aria-hidden="true">↓</span> Quero os 50 prompts por R$ 9,90
+      </a>
+
+      <footer>
+        <div class="handle">@davicdornellas</div>
+        <div class="footer-note">Produto digital · PDF · Sem login</div>
+      </footer>
+    </main>
+  </body>
+</html>
