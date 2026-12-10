@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="O checklist com as 3 perguntas antes de assinar qualquer IA: preço final, renovação automática e o limite do plano grátis. Material gratuito em PDF." />
+    <link rel="icon" href="data:," />
+    <title>Antes de assinar uma IA</title>
+    <style>
+      :root{
+        --bg:#0a0a0a;
+        --bg-2:#111111;
+        --card:#1c1c1e;
+        --card-border:#2c2c2e;
+        --red:#E63946;
+        --red-hover:#ee5563;
+        --green:#3FA66A;
+        --gold:#FFD23F;
+        --text:#f5f5f5;
+        --muted:#b8b8bc;
+        --muted-2:#8e8e93;
+        --radius:20px;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--text);
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing:antialiased;
+        text-rendering:optimizeLegibility;
+        line-height:1.5;
+      }
+      a{color:inherit}
+      .page{
+        width:100%;
+        max-width:640px;
+        margin:0 auto;
+        padding:28px 20px 36px;
+      }
+      /* Top badge */
+      .badge-wrap{display:flex;justify-content:center;margin-bottom:22px}
+      .badge{
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        background:rgba(255,210,63,.12);
+        border:1px solid rgba(255,210,63,.45);
+        color:var(--gold);
+        font-size:13px;
+        font-weight:700;
+        letter-spacing:.02em;
+        padding:8px 14px;
+        border-radius:999px;
+        line-height:1;
+        min-height:36px;
+      }
+      .badge .bolt{font-size:14px;line-height:1}
+
+      h1{
+        margin:0;
+        text-align:center;
+        color:var(--red);
+        font-size:clamp(28px, 6vw, 40px);
+        line-height:1.08;
+        letter-spacing:-.02em;
+        font-weight:800;
+      }
+      .subtitle{
+        margin:18px auto 0;
+        max-width:540px;
+        text-align:center;
+        color:var(--muted);
+        font-size:17px;
+        line-height:1.55;
+        font-weight:400;
+      }
+      .subtitle strong{color:#e9e9eb;font-weight:600}
+
+      /* What you get - compact list derived from subtitle */
+      .includes{
+        margin:22px auto 0;
+        max-width:520px;
+        display:grid;
+        gap:10px;
+      }
+      .includes li{
+        list-style:none;
+        display:flex;
+        gap:10px;
+        align-items:flex-start;
+        color:#d6d6d9;
+        font-size:15px;
+        line-height:1.45;
+      }
+      .includes ul{margin:0;padding:0;display:contents}
+      .check{
+        flex:0 0 22px;
+        width:22px;height:22px;
+        border-radius:50%;
+        background:rgba(63,166,106,.18);
+        border:1px solid rgba(63,166,106,.35);
+        display:grid;place-items:center;
+        margin-top:1px;
+        color:var(--green);
+        font-size:13px;font-weight:800;
+      }
+
+      /* Form card */
+      .card{
+        margin-top:28px;
+        background:var(--card);
+        border:1px solid var(--card-border);
+        border-radius:var(--radius);
+        padding:22px 18px 18px;
+        box-shadow:0 18px 50px rgba(0,0,0,.45);
+      }
+      .card-head{padding:2px 6px 16px;text-align:left}
+      .card-head h2{
+        margin:0;
+        font-size:19px;
+        line-height:1.25;
+        font-weight:700;
+        letter-spacing:-.01em;
+        color:#fff;
+      }
+      .card-head p{
+        margin:8px 0 0;
+        color:var(--muted);
+        font-size:14.5px;
+        line-height:1.5;
+      }
+      .fields{
+        display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;
+      }
+      .chip{
+        display:inline-flex;align-items:center;gap:6px;
+        background:#262628;border:1px solid #333336;
+        color:#e6e6e8;font-size:13px;font-weight:600;
+        padding:7px 10px;border-radius:999px;min-height:32px;
+      }
+      .chip span{color:var(--muted-2);font-weight:500}
+
+      /* Own lead form */
+      .lead-form{
+        display:grid;
+        gap:16px;
+      }
+      .field{display:grid;gap:7px;text-align:left}
+      .field label{
+        font-size:14px;font-weight:700;color:#e9e9eb;letter-spacing:-.01em;
+      }
+      .field label .req{color:var(--red)}
+      .field input{
+        width:100%;
+        min-height:52px;
+        padding:13px 14px;
+        background:#262628;
+        border:1px solid #3a3a3c;
+        border-radius:12px;
+        color:var(--text);
+        font-family:inherit;
+        font-size:16px;
+        line-height:1.4;
+      }
+      .field input::placeholder{color:var(--muted-2)}
+      .field input:focus{
+        outline:none;
+        border-color:var(--gold);
+        box-shadow:0 0 0 3px rgba(255,210,63,.18);
+      }
+      .lead-form .btn{margin-top:4px;border:1px solid rgba(255,255,255,.08);font-family:inherit;cursor:pointer;width:100%}
+      .lead-form .btn[disabled]{opacity:.65;cursor:wait}
+      .form-error{
+        margin:0;
+        padding:12px 14px;
+        background:rgba(230,57,70,.12);
+        border:1px solid rgba(230,57,70,.45);
+        border-radius:12px;
+        color:#ffb3ba;
+        font-size:14.5px;
+        line-height:1.45;
+        text-align:center;
+      }
+      .secure{
+        margin:16px 0 2px;
+        display:flex;align-items:center;justify-content:center;gap:8px;
+        color:var(--muted-2);
+        font-size:13.5px;
+        text-align:center;
+        line-height:1.4;
+      }
+      .secure svg{flex:0 0 auto;opacity:.9}
+
+      [hidden]{display:none !important}
+
+      /* Download section */
+      .download{
+        margin-top:22px;
+        background:#141414;
+        border:1px solid rgba(255,210,63,.28);
+        border-radius:var(--radius);
+        padding:24px 20px 22px;
+        text-align:center;
+      }
+      .step-label{
+        display:inline-flex;align-items:center;gap:8px;
+        font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+        color:var(--gold);
+        background:rgba(255,210,63,.10);
+        border:1px solid rgba(255,210,63,.30);
+        padding:7px 10px;border-radius:999px;
+      }
+      .download h2{
+        margin:14px 0 0;
+        font-size:22px;line-height:1.2;letter-spacing:-.01em;font-weight:800;color:#fff;
+      }
+      .download p{
+        margin:10px auto 0;max-width:460px;
+        color:var(--muted);font-size:15px;line-height:1.55;
+      }
+      .btn{
+        margin-top:18px;
+        display:flex;align-items:center;justify-content:center;gap:10px;
+        width:100%;
+        min-height:56px;
+        padding:14px 18px;
+        background:var(--red);
+        color:#fff;
+        font-size:16px;font-weight:800;letter-spacing:-.01em;
+        text-decoration:none;
+        border-radius:14px;
+        border:1px solid rgba(255,255,255,.08);
+        box-shadow:0 10px 26px rgba(230,57,70,.30);
+        transition:background .15s ease, transform .15s ease;
+      }
+      .btn:hover{background:var(--red-hover)}
+      .btn:active{transform:translateY(1px)}
+      .btn:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+      .btn small{font-weight:600;opacity:.92;font-size:13px}
+      .file-meta{
+        margin-top:12px;color:var(--muted-2);font-size:13px;
+      }
+
+      footer{
+        margin-top:28px;
+        padding-top:20px;
+        border-top:1px solid rgba(63,166,106,.35);
+        text-align:center;
+      }
+      .handle{
+        font-weight:700;color:#e9e9eb;font-size:15px;letter-spacing:-.01em;
+      }
+      .footer-note{
+        margin-top:6px;color:var(--muted-2);font-size:13px;line-height:1.5;
+      }
+
+      @media (max-width:520px){
+        .page{padding:22px 16px 30px}
+        .card{padding:18px 12px 14px;border-radius:18px}
+        .card-head{padding-left:4px;padding-right:4px}
+        .lead-form{gap:14px}
+        .download{padding:22px 16px 20px}
+        h1{font-size:30px}
+        .subtitle{font-size:16px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .btn{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="badge-wrap">
+        <span class="badge"><span class="bolt" aria-hidden="true">⚡</span> Material gratuito</span>
+      </div>
+
+      <h1>Antes de assinar uma IA</h1>
+
+      <p class="subtitle">Qual é o preço final? A renovação é automática? O plano grátis resolve o que você precisa? Responda as 3 perguntas antes de pagar qualquer IA.</p>
+
+      <div class="includes" aria-label="O que está no material">
+        <ul>
+          <li><span class="check" aria-hidden="true">✓</span><span><strong style="color:#fff">Preço final</strong> — em reais, com impostos, e o que o pago libera que o grátis não tem</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span><strong style="color:#fff">Renovação automática</strong> — como cancela, se tem fidelidade e se tem multa</span></li>
+          <li><span class="check" aria-hidden="true">✓</span><span><strong style="color:#fff">Plano grátis</strong> — o que trava primeiro e se a gratuidade vale no Brasil</span></li>
+        </ul>
+      </div>
+
+      <section class="card" id="form-card" aria-labelledby="form-title">
+        <div class="card-head">
+          <h2 id="form-title">Preencha para acessar o PDF completo</h2>
+          <p>Leva menos de 1 minuto. Depois de enviar, o botão de download fica logo abaixo.</p>
+          <div class="fields" aria-label="Campos do formulário">
+            <span class="chip">Nome</span>
+            <span class="chip">E-mail</span>
+            <span class="chip">WhatsApp <span>+55 Brasil</span></span>
+          </div>
+        </div>
+
+        <form class="lead-form" id="lead-form">
+          <div class="field">
+            <label for="f-name">Nome completo <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-name" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" required />
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required />
+          </div>
+          <div class="field">
+            <label for="f-phone">Telefone (WhatsApp) <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-phone" name="telefone" type="tel" autocomplete="tel" placeholder="(61) 99999-9999" required />
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn" id="submit-btn">
+            <span aria-hidden="true">↓</span> <span id="submit-label">Acessar o PDF Completo</span>
+          </button>
+        </form>
+
+        <p class="secure">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2" stroke="#8e8e93" stroke-width="1.8" stroke-linecap="round"/><rect x="5" y="10" width="14" height="10" rx="2" stroke="#8e8e93" stroke-width="1.8"/><circle cx="12" cy="15" r="1.4" fill="#8e8e93"/></svg>
+          Seus dados estão seguros e não serão compartilhados.
+        </p>
+      </section>
+
+      <section class="download" id="download" aria-labelledby="download-title" hidden>
+        <span class="step-label">Passo 2 · Download</span>
+        <h2 id="download-title">Pronto! Baixe o seu PDF aqui</h2>
+        <p>PDF de 1 página com as 3 perguntas e 8 itens para conferir antes de pagar.</p>
+        <a class="btn" href="https://drive.google.com/file/d/1A6xqvSLpwUp4005EOA0EKygh2Ii0CAs1/view?usp=drivesdk" target="_blank" rel="noopener" download>
+          <span aria-hidden="true">↓</span> Baixar o PDF agora
+        </a>
+        <div class="file-meta">PDF · Antes de assinar uma IA</div>
+      </section>
+
+      <footer>
+        <div class="handle">@davicdornellas</div>
+        <div class="footer-note">Material gratuito · Sem login</div>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        var form = document.getElementById('lead-form');
+        var formCard = document.getElementById('form-card');
+        var download = document.getElementById('download');
+        var submitBtn = document.getElementById('submit-btn');
+        var submitLabel = document.getElementById('submit-label');
+        var errorBox = document.getElementById('form-error');
+        if (!form || !formCard || !download || !submitBtn) return;
+
+        var ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSfYs8miVbHISW8W3EtiBBjEl6jJf5ftcU49jPJTEicz8ffM7g/formResponse';
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (submitBtn.disabled) return;
+
+          var name = document.getElementById('f-name').value.trim();
+          var email = document.getElementById('f-email').value.trim();
+          var phone = document.getElementById('f-phone').value.trim();
+          if (!name || !email || !phone) {
+            errorBox.textContent = 'Preencha os 3 campos para continuar.';
+            errorBox.hidden = false;
+            return;
+          }
+
+          errorBox.hidden = true;
+          submitBtn.disabled = true;
+          submitLabel.textContent = 'Enviando...';
+
+          var body = new URLSearchParams();
+          body.append('entry.1735044335', name);
+          body.append('entry.1310279148', email);
+          body.append('entry.1204538090', phone);
+          body.append('fvv', '1');
+          body.append('pageHistory', '0');
+          body.append('submit', 'Submit');
+
+          fetch(ENDPOINT, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body.toString()
+          }).then(function () {
+            formCard.hidden = true;
+            download.hidden = false;
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            download.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          }).catch(function () {
+            submitBtn.disabled = false;
+            submitLabel.textContent = 'Acessar o PDF Completo';
+            errorBox.textContent = 'Não consegui enviar. Tente de novo.';
+            errorBox.hidden = false;
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
